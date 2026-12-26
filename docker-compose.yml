@@ -10,6 +10,34 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recruteur -d agent_rh"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: agent_rh_backend
+    env_file: ./backend/.env
+    environment:
+      # dans Docker, la base s'appelle « db » et écoute sur 5432
+      DATABASE_URL: postgresql+psycopg://recruteur:assiamyall@db:5432/agent_rh
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - cvdata:/app/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: agent_rh_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
 
 volumes:
   pgdata:
+  cvdata:

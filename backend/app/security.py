@@ -7,8 +7,10 @@ from passlib.context import CryptContext
 load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY est absente du fichier .env")
 ALGORITHM = "HS256"
-DUREE_TOKEN_MINUTES = 60
+DUREE_TOKEN_MINUTES = 480
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
