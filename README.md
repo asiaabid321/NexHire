@@ -47,3 +47,6 @@ Forte ≥ 75 sans compétence obligatoire manquante, Moyenne ≥ 50, sinon Faibl
 cd backend \&\& pip install -r requirements-dev.txt \&\& pytest -q
 ```
 
+## 🎥 Application Demo
+
+[▶️ Watch the demo video](demo.mp4)
